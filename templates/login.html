@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <div class="card-title">Login</div>
+    <div class="card-sub">Welcome back! Please enter your details.</div>
+
+    <form method="POST" action="{{ url_for('login') }}">
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+
+        <div class="btn-row">
+            <button type="submit" class="btn btn-admin" name="role" value="admin">Admin</button>
+            <button type="submit" class="btn btn-user" name="role" value="user">User</button>
+        </div>
+    </form>
+
+    <div class="helper">
+        Don't have an account? <a href="{{ url_for('signup') }}">Sign up</a>
+    </div>
+</div>
+{% endblock %}
