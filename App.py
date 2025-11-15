@@ -1,7 +1,11 @@
-from flask import Flask, render_template, redirect, flash, request, url_for
+from flask import Flask, render_template, redirect, flash, request, url_for,current_app
 from flask_sqlalchemy import SQLAlchemy 
+import os
 from flask_login import LoginManager, login_required, login_user, logout_user, current_user, UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash 
+from datetime import datetime
+
+from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = "mysql://root:Adeoluwa2244@localhost/web"
@@ -15,7 +19,21 @@ class User(db.Model, UserMixin):
     id = db.Column(db.Integer(), primary_key=True)
     email = db.Column(db.String(100), nullable=False, unique=True)
     password = db.Column(db.String(1000), nullable=False)
+    
 
+
+class Post(db.Model, UserMixin):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(200), nullable=False)
+    content = db.Column(db.Text, nullable=False)
+    date_posted = db.Column(db.DateTime, nullable=False, default=datetime.utcnow) 
+    category = db.Column(db.String(50), nullable=False) 
+    tags = db.Column(db.String(200))
+    image_file = db.Column(db.String(100))
+    status = db.Column(db.String(20), nullable=False, default='draft')  
+    author_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)  
+    
+    
 # ---------------- Login Manager ----------------
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -74,9 +92,44 @@ def signup():
     
     return render_template("signup.html")
 
-@app.route("/create_blog")
+@app.route("/create_blog", methods=["GET","POST"])
+@login_required
 def create_blog():
+    if request.method == "POST":
+        title = request.form.get("title")
+        content = request.form.get("post")
+        date_posted = request.form.get("date")
+        category = request.form.get("category")
+        tags = request.form.get("tags")
+        image = request.form.get("photo")
+        status = request.form.get("status")
+        
+        
+        photo = request.files.get("photo")
+        image_filename = None
+
+        if photo:
+            filename = secure_filename(photo.filename)
+            image_filename = filename
+            save_path = os.path.join(current_app.root_path, "static/Uploads", filename)
+            photo.save(save_path)
+
+        new_post = Post(
+            title=title,
+            content=content,
+            date_posted=date_posted,
+            category=category,
+            tags=tags,
+            image_file=image_filename,
+            status=status,
+            author_id=current_user.id       
+        )
+
+        db.session.add(new_post)
+        db.session.commit()
+        return redirect(url_for("homee"))
     return render_template("create_blog.html")
+
 
 @app.route("/home")
 def homee():

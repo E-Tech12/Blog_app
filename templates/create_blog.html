@@ -1,1 +1,61 @@
-<h1>Create post here</h1>
+{% extends "base.html" %}
+
+{% block title %}Create Post{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>Create a New Post</h1>
+    <p class="form-sub">Share your thoughts, stories, or ideas with the world 🌎</p>
+
+    <form method="POST" action="{{ url_for('create_blog') }}" enctype="multipart/form-data">
+
+        <!-- Post Title -->
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" placeholder="Enter your post title" required>
+
+        <!-- Post Date -->
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" value="{{ current_date }}" required>
+
+        <!-- Category Dropdown -->
+        <label for="category">Category</label>
+        <select id="category" name="category" required>
+            <option value="" disabled selected>Select a category</option>
+            <option value="tech">Tech</option>
+            <option value="lifestyle">Lifestyle</option>
+            <option value="travel">Travel</option>
+            <option value="food">Food</option>
+            <option value="other">Other</option>
+        </select>
+
+        <!-- Tags -->
+        <label for="tags">Tags</label>
+        <input type="text" id="tags" name="tags" placeholder="Add tags separated by commas">
+
+        <!-- Image Upload -->
+        <label for="image">Upload Image</label>
+        <input type="file" id="image" name="photo" accept="image/*">
+        <p class="helper-text">Optional: Upload a cover image for your post</p>
+
+        <!-- Post Content -->
+        <label for="post">Post Content</label>
+        <textarea id="post" name="post" rows="8" placeholder="Write your post here..." required></textarea>
+
+        <!-- Buttons -->
+        <div class="btn-row">
+            <button type="submit" name="status" value="draft" class="btn btn-draft">Save Draft</button>
+            <button type="submit" name="status" value="publish" class="btn btn-publish">Publish</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(200), nullable=False)
+    content = db.Column(db.Text, nullable=False)
+    date_posted = db.Column(db.DateTime, nullable=False, default=datetime.utcnow) 
+    category = db.Column(db.String(50), nullable=False) 
+    tags = db.Column(db.String(200))
+    image_file = db.Column(db.String(100))
+    status = db.Column(db.String(20), nullable=False, default='draft')  
+    author_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)  

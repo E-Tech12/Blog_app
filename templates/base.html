@@ -18,7 +18,7 @@
   <div class="navbar">
     <ul>
         {% if current_user.is_authenticated %}
-        <h1>Welcome to Dailyflow hub</h1>
+        <h1>Welcome to Dailyflow Hub</h1>
             <li><a href="{{ url_for('create_blog') }}">Create Blog</a></li>
             <li><a href="{{ url_for('logout') }}">Logout</a></li>
         {% else %}
@@ -26,7 +26,7 @@
             <li><a href="{{ url_for('signup') }}">Signup</a></li>
         {% endif %}
         <li><a href="{{ url_for('about') }}">About</a></li>
-        <li><a href="{{ url_for('homee') }}">home</a></li>
+        <li><a href="{{ url_for('homee') }}">Home</a></li>
     </ul>
 </div>
 
@@ -148,13 +148,43 @@
     </div>
 
 </div>
-
-</main>
-{% endblock %}
+{% block footer%}
 
 <footer>
     <hr>
     Author: Adeoluwa<br>
     &copy; Copyright reserved<br>
     <small><a href="mailto:adediraneric592@gmail.com">adediraneric592@gmail.com</a></small>
+</footer>
+{% endblock %}
+
+</main>
+{% endblock %}
+
+<footer>
+    <div class="footer-container">
+
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <a href="{{ url_for('homee') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+        </div>
+
+        <div class="footer-section">
+            <h4>Contact Us</h4>
+            <p>Email: support@adediraneric592.com</p>
+            <p>Phone: +234 9011 499 918</p>
+            <p>Location: Ogun State, Nigeria</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>About This Site</h4>
+            <p>Delivering fast and secure web experiences for everyone.</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>Made with ❤️ using Flask</p>
+    </div>
 </footer>
