@@ -10,6 +10,7 @@
 body {
     background-color: #255c80;
     padding: 20px;
+
 }
 
 /* Navbar */
@@ -22,14 +23,16 @@ body {
 
 .navbar ul {
     list-style: none;
-    display: -webkit-box;
-    gap: 130px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* responsive */
+    gap: 40px;       /* reduced gap for mobile */
 }
 
 .navbar a {
     color: white;
     text-decoration: none;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: bold;
 }
 
@@ -52,7 +55,7 @@ body {
 /* Generic post styling */
 .main-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* more flexible */
     gap: 25px;
     width: 100%;
 }
@@ -69,7 +72,8 @@ body {
 /* Images */
 .post img {
     width: 100%;
-    height: 350px;
+    height: auto; /* responsive */
+    max-height: 350px; /* maintain shape on big screens */
     object-fit: cover;
     border-radius: 6px;
     margin-bottom: 15px;
@@ -96,161 +100,32 @@ body {
 
 /* Responsive */
 @media (max-width: 768px) {
-    .post, .posts, .poste {
-        width: 100%;
-        float: none;
-        margin: 0 0 20px 0;
+    .blog-heading { font-size: 26px; }
+
+    .navbar ul {
+        gap: 20px;
+    }
+
+    .navbar a {
+        font-size: 16px;
     }
 }
 
+@media (max-width: 576px) {  
+    .post { width: 100%; }
 
+    .navbar ul {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .navbar a {
+        font-size: 15px;
+    }
+}
 
 /* Footer */
-footer {
-    text-align: center;
-    margin-top: 40px;
-    color: #010710;
-}
-
-/* ---------- FORM CARD ---------- */
-.form-card {
-    width: 380px;
-    background: #ffffff;
-    padding: 26px;
-    margin: 28px auto;
-    border-radius: 12px;
-    box-shadow: 0 6px 22px rgba(16, 24, 40, 0.08);
-    border: 1px solid rgba(15, 23, 42, 0.04);
-}
-
-/* Card header */
-.form-card .card-title {
-    font-size: 16px;
-    font-weight: 700;
-    color: #48484a;
-    margin-bottom: 8px;
-    text-align: center;
-}
-
-.form-card .card-sub {
-    font-size: 13px;
-    color: #64748b;
-    margin-bottom: 18px;
-}
-
-/* Inputs */
-.form-card input[type="email"],
-.form-card input[type="password"],
-.form-card input[type="text"],
-.form-card input[type="tel"] {
-    width: 100%;
-    padding: 20px 22px;
-    margin-bottom: 14px;
-    font-size: 15px;
-    color: #0f172a;
-    background: #fbfdff;
-    border: 1px solid #e6eef6;
-    border-radius: 8px;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-/* Focused input */
-.form-card input:focus {
-    outline: none;
-    border-color: #60a5fa;
-    box-shadow: 0 6px 18px rgba(96, 165, 250, 0.12);
-}
-
-/* Buttons row */
-.form-card .btn-row {
-    display: flex;
-    gap: 12px;
-    margin-top: 6px;
-}
-
-/* Buttons */
-.form-card .btn {
-    flex: 1;
-    padding: 11px 12px;
-    font-size: 15px;
-    font-weight: 600;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    transition: transform 0.12s ease, filter 0.12s ease;
-}
-
-/* Admin (gray) */
-.form-card .btn-admin {
-    background: #e6eef6;
-    color: #0f172a;
-    border: 1px solid rgba(15, 23, 42, 0.04);
-}
-
-/* User (blue) */
-.form-card .btn-user {
-    background: #2563eb;
-    color: #ffffff;
-}
-
-/* Hover state */
-.form-card .btn:hover {
-    transform: translateY(-2px);
-    filter: brightness(0.98);
-}
-
-/* Helper text */
-.form-card .helper {
-    margin-top: 12px;
-    font-size: 13px;
-    color: #64748b;
-    text-align: center;
-}
-
-/* Responsive tweak */
-@media (max-width: 460px) {
-    .form-card { width: 92%; padding: 18px; }
-    .post { width: 94%; }
-}
-
-.about-container {
-    max-width: 900px;
-    background: #ffffff;
-    margin: 50px auto;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-}
-
-.about-container h1 {
-    color: #0f172a;
-    margin-bottom: 10px;
-    font-size: 32px;
-    text-align: center;
-}
-
-.about-container h3 {
-    text-align: center;
-    color: #64748b;
-    margin-bottom: 30px;
-    font-weight: normal;
-}
-
-.about-container p {
-    font-size: 18px;
-    line-height: 2;
-    text-align: center;
-    color: #334155;
-    margin-bottom: 20px;
-}
-
-.about-container .footer-note {
-    text-align: center;
-    margin-top: 30px;
-    color: #475569;
-    font-size: 16px;
-    font-style:italic;
-}
 footer {
     background: #1a1a1a;
     color: #f1f1f1;
@@ -310,15 +185,80 @@ footer {
     font-size: 14px;
 }
 
+/* ---------- FORM CARD ---------- */
 .form-card {
-    max-width: 600px;
-    margin: 30px auto;
-    padding: 25px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    max-width: 600px; /* makes it responsive */
+    width: 100%;
+    background: #ffffff;
+    padding: 26px;
+    margin: 28px auto;
     border-radius: 12px;
-    background-color: #fff;
+    box-shadow: 0 6px 22px rgba(16, 24, 40, 0.08);
+    border: 1px solid rgba(15, 23, 42, 0.04);
 }
 
+.form-card input[type="email"],
+.form-card input[type="password"],
+.form-card input[type="text"],
+.form-card input[type="tel"] {
+    width: 100%;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+    font-size: 15px;
+    color: #0f172a;
+    background: #fbfdff;
+    border: 1px solid #e6eef6;
+    border-radius: 8px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.form-card input:focus {
+    outline: none;
+    border-color: #60a5fa;
+    box-shadow: 0 6px 18px rgba(96, 165, 250, 0.12);
+}
+
+.form-card .btn-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.form-card .btn {
+    flex: 1;
+    padding: 11px 12px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.form-card .btn-admin {
+    background: #e6eef6;
+    color: #0f172a;
+    border: 1px solid rgba(15, 23, 42, 0.04);
+}
+
+.form-card .btn-user {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.form-card .btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.98);
+}
+
+.form-card .helper {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #64748b;
+    text-align: center;
+}
+
+/* Textareas + selects */
 .form-card input,
 .form-card select,
 .form-card textarea {
@@ -350,3 +290,123 @@ footer {
     background-color: #4CAF50;
     color: white;
 }
+
+/* ABOUT SECTION */
+.about-container {
+    max-width: 900px;
+    background: #ffffff;
+    margin: 50px auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.about-container h1 {
+    color: #0f172a;
+    margin-bottom: 10px;
+    font-size: 32px;
+    text-align: center;
+}
+
+.about-container h3 {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 30px;
+    font-weight: normal;
+}
+
+.about-container p {
+    font-size: 18px;
+    line-height: 2;
+    text-align: center;
+    color: #334155;
+    margin-bottom: 20px;
+}
+
+.about-container .footer-note {
+    text-align: center;
+    margin-top: 30px;
+    color: #475569;
+    font-size: 16px;
+    font-style: italic;
+}
+
+/* Extra Mobile Fix */
+@media (max-width: 400px) {
+    .blog-heading { font-size: 22px; }
+    .about-container p { font-size: 16px; }
+    .form-card { padding: 18px; }
+}
+/* Full Post Page Styling */
+.full-post {
+    width: 70%;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+
+.full-post h2 {
+    font-size: 32px;
+    color: #0f172a;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.full-post h3 {
+    font-size: 22px;
+    color: #1e293b;
+    margin-top: 25px;
+    margin-bottom: 8px;
+}
+
+.full-post p {
+    color: #334155;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.full-post strong {
+    color: #0f172a;
+}
+
+@media (max-width: 768px) {
+    .full-post {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .full-post h2 {
+        font-size: 26px;
+    }
+
+    .full-post h3 {
+        font-size: 20px;
+    }
+
+    .full-post p {
+        font-size: 16px;
+    }
+}
+
+/* Card Title */
+.card-title {
+    font-size: 20px;          
+    font-weight: 700;         
+    color: #0f172a;          
+    text-align: center;       
+    margin-bottom: 10px;      
+}
+
+/* Card Subtitle */
+.card-sub {
+    font-size: 16px;          
+    color: #64748b;           
+    text-align: center;       
+    margin-bottom: 20px;      
+    font-weight: 400;         
+    line-height: 1.5;         
+}
+
