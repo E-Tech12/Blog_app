@@ -15,18 +15,21 @@ body {
 
 /* Navbar */
 .navbar {
-    background: #1e293b;
-    padding: 25px;
-    margin-bottom: 25px;
-    border-radius: 6px;
-}
+    width: 100%;
+    background: #0a3d62;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    }
+
 
 .navbar ul {
     list-style: none;
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap; /* responsive */
-    gap: 40px;       /* reduced gap for mobile */
+    justify-content: left;
+    flex-wrap: wrap; 
+    gap: 25px;       
 }
 
 .navbar a {
@@ -50,6 +53,17 @@ body {
     font-weight: 700;         
     letter-spacing: 1px;      
 }
+
+.welcome-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    text-align: left;
+    color: #2c3e50;
+    margin: 20px 0 15px 15px;
+    letter-spacing: 0.5px;
+}
+
 
 /* BLOG POSTS */
 /* Generic post styling */
@@ -111,17 +125,22 @@ body {
     }
 }
 
+
 @media (max-width: 576px) {  
     .post { width: 100%; }
 
     .navbar ul {
-        flex-direction: column;
-        gap: 10px;
+        flex-direction: row;
+        gap: 20px;
+        justify-content: center;
         text-align: center;
     }
 
     .navbar a {
         font-size: 15px;
+    }
+     .navbar li {
+        padding: 6px 10x;
     }
 }
 
@@ -333,7 +352,7 @@ footer {
 
 /* Extra Mobile Fix */
 @media (max-width: 400px) {
-    .blog-heading { font-size: 22px; }
+    .blog-heading { font-size: 18px; }
     .about-container p { font-size: 16px; }
     .form-card { padding: 18px; }
 }

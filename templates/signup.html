@@ -3,6 +3,25 @@
 {% block title %}Signup{% endblock %}
 
 {% block content %}
+<!-- Flash messages box -->
+<div style="margin-bottom: 15px;">
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for msg in messages %}
+                <div style="
+                    padding: 10px;
+                    background-color: #ffffffff;
+                    color: rgba(0, 0, 0, 1);
+                    border: 1px solid #f5c2c7;
+                    border-radius: 5px;
+                    margin-bottom: 3px;
+                ">
+                    {{ msg }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
 <div class="form-card">
     <div class="card-title">Create an account to start writing, publishing, and connecting with readers everywhere.</div>
     <div class="card-sub">Join us today!</div>

@@ -15,18 +15,20 @@
     <header></header>
 
 
-  <div class="navbar">
+<div class="navbar">
+    {% if current_user.is_authenticated %}
+        <h1 class="welcome-heading">Welcome to Dailyflow Hub</h1>
+    {% endif %}
     <ul>
         {% if current_user.is_authenticated %}
-        <h1>Welcome to Dailyflow Hub</h1>
             <li><a href="{{ url_for('create_blog') }}">Create Blog</a></li>
             <li><a href="{{ url_for('logout') }}">Logout</a></li>
+            <li><a href="{{ url_for('homee') }}">Home</a></li>
         {% else %}
             <li><a href="{{ url_for('login') }}">Login</a></li>
             <li><a href="{{ url_for('signup') }}">Signup</a></li>
         {% endif %}
         <li><a href="{{ url_for('about') }}">About</a></li>
-        <li><a href="{{ url_for('homee') }}">Home</a></li>
     </ul>
 </div>
 
