@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}Fresher's Guide - Everything You Need to Know | FUNAAB Hub{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <!-- Header -->
+    <div class="text-center mb-12 animate-fade-in">
+        <div class="inline-flex items-center gap-2 bg-funaab-green-100 dark:bg-funaab-green-900/30 px-4 py-2 rounded-full mb-4">
+            <i class="fas fa-graduation-cap text-funaab-green-600"></i>
+            <span class="text-sm font-medium">Welcome to FUNAAB</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-funaab-green-600 to-funaab-blue-600 bg-clip-text text-transparent">
+            Fresher's Guide
+        </h1>
+        <div class="w-24 h-1 bg-gradient-to-r from-funaab-green-500 to-funaab-blue-500 mx-auto mt-4 rounded-full"></div>
+        <p class="text-gray-600 dark:text-gray-400 mt-4 max-w-2xl mx-auto">
+            Everything you need to know as a new student at FUNAAB. From registration to finding the best spots on campus.
+        </p>
+    </div>
+
+    <!-- Quick Navigation Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mb-12">
+        <a href="#registration" class="group text-center p-4 bg-white dark:bg-gray-800 rounded-xl hover:shadow-lg transition-all hover:-translate-y-1">
+            <div class="w-12 h-12 bg-gradient-to-br from-funaab-green-500 to-funaab-blue-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                <i class="fas fa-clipboard-list text-white text-lg"></i>
+            </div>
+            <span class="text-sm font-medium">Registration</span>
+        </a>
+        <a href="#accommodation" class="group text-center p-4 bg-white dark:bg-gray-800 rounded-xl hover:shadow-lg transition-all hover:-translate-y-1">
+            <div class="w-12 h-12 bg-gradient-to-br from-funaab-green-500 to-funaab-blue-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                <i class="fas fa-home text-white text-lg"></i>
+            </div>
+            <span class="text-sm font-medium">Accommodation</span>
+        </a>
+        <a href="#academics" class="group text-center p-4 bg-white dark:bg-gray-800 rounded-xl hover:shadow-lg transition-all hover:-translate-y-1">
+            <div class="w-12 h-12 bg-gradient-to-br from-funaab-green-500 to-funaab-blue-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                <i class="fas fa-book text-white text-lg"></i>
+            </div>
+            <span class="text-sm font-medium">Academics</span>
+        </a>
+        <a href="#finance" class="group text-center p-4 bg-white dark:bg-gray-800 rounded-xl hover:shadow-lg transition-all hover:-translate-y-1">
+            <div class="w-12 h-12 bg-gradient-to-br from-funaab-green-500 to-funaab-blue-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                <i class="fas fa-money-bill-wave text-white text-lg"></i>
+            </div>
+            <span class="text-sm font-medium">Finance</span>
+        </a>
+        <a href="#health" class="group text-center p-4 bg-white dark:bg-gray-800 rounded-xl hover:shadow-lg transition-all hover:-translate-y-1">
+            <div class="w-12 h-12 bg-gradient-to-br from-funaab-green-500 to-funaab-blue-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                <i class="fas fa-heartbeat text-white text-lg"></i>
+            </div>
+            <span class="text-sm font-medium">Health</span>
+        </a>
+        <a href="#social" class="group text-center p-4 bg-white dark:bg-gray-800 rounded-xl hover:shadow-lg transition-all hover:-translate-y-1">
+            <div class="w-12 h-12 bg-gradient-to-br from-funaab-green-500 to-funaab-blue-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                <i class="fas fa-users text-white text-lg"></i>
+            </div>
+            <span class="text-sm font-medium">Social Life</span>
+        </a>
+        <a href="#transport" class="group text-center p-4 bg-white dark:bg-gray-800 rounded-xl hover:shadow-lg transition-all hover:-translate-y-1">
+            <div class="w-12 h-12 bg-gradient-to-br from-funaab-green-500 to-funaab-blue-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                <i class="fas fa-bus text-white text-lg"></i>
+            </div>
+            <span class="text-sm font-medium">Transport</span>
+        </a>
+        <a href="#tips" class="group text-center p-4 bg-white dark:bg-gray-800 rounded-xl hover:shadow-lg transition-all hover:-translate-y-1">
+            <div class="w-12 h-12 bg-gradient-to-br from-funaab-green-500 to-funaab-blue-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                <i class="fas fa-lightbulb text-white text-lg"></i>
+            </div>
+            <span class="text-sm font-medium">Pro Tips</span>
+        </a>
+    </div>
+
+    <!-- Registration Section -->
+    <div id="registration" class="mb-12 scroll-mt-20">
+        <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-gradient-to-br from-funaab-green-500 to-funaab-blue-500 rounded-lg flex items-center justify-center">
+                <i class="fas fa-clipboard-list text-white"></i>
+            </div>
+            <h2 class="text-2xl font-bold">Registration Process</h2>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+            <div class="space-y-4">
+                <div class="flex gap-3">
+                    <span class="w-8 h-8 bg-funaab-green-100 text-funaab-green-600 rounded-full flex items-center justify-center font-bold">1</span>
+                    <div>
+                        <h3 class="font-semibold">Accept Your Admission</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Log in to JAMB CAPS and accept your admission offer. Print your admission letter.</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <span class="w-8 h-8 bg-funaab-green-100 text-funaab-green-600 rounded-full flex items-center justify-center font-bold">2</span>
+                    <div>
+                        <h3 class="font-semibold">Pay Acceptance Fee</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Pay the non-refundable acceptance fee on the FUNAAB portal. Usually around ₦30,000 - ₦50,000.</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <span class="w-8 h-8 bg-funaab-green-100 text-funaab-green-600 rounded-full flex items-center justify-center font-bold">3</span>
+                    <div>
+                        <h3 class="font-semibold">Clear Your Screening</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Upload your O'Level results, JAMB result, and other required documents for verification.</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <span class="w-8 h-8 bg-funaab-green-100 text-funaab-green-600 rounded-full flex items-center justify-center font-bold">4</span>
+                    <div>
+                        <h3 class="font-semibold">Pay School Fees</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">After clearance, pay your tuition fees. Fees vary by department (Science-based courses are higher).</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <span class="w-8 h-8 bg-funaab-green-100 text-funaab-green-600 rounded-full flex items-center justify-center font-bold">5</span>
+                    <div>
+                        <h3 class="font-semibold">Course Registration</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Register your courses for the semester. Meet with your academic advisor first!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-5 p-4 bg-funaab-green-50 dark:bg-funaab-green-900/20 rounded-lg">
+                <i class="fas fa-exclamation-triangle text-funaab-green-600 mr-2"></i>
+                <span class="text-sm">Don't miss the registration deadline! Late registration attracts extra fees.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accommodation Section -->
+    <div id="accommodation" class="mb-12 scroll-mt-20">
+        <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-gradient-to-br from-funaab-green-500 to-funaab-blue-500 rounded-lg flex items-center justify-center">
+                <i class="fas fa-home text-white"></i>
+            </div>
+            <h2 class="text-2xl font-bold">Accommodation Guide</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+                <h3 class="font-bold text-lg mb-3 flex items-center gap-2">
+                    <i class="fas fa-building text-funaab-green-600"></i> On-Campus Hostels
+                </h3>
+                <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                    <li><strong>🏠 Diamond Hostel:</strong> Female only, most popular</li>
+                    <li><strong>🏠 Ruby Hostel:</strong> Male, newly renovated</li>
+                    <li><strong>🏠 Emerald Hostel:</strong> Mixed, affordable option</li>
+                    <li><strong>🏠 Sapphire Hostel:</strong> Executive hostel, higher fees</li>
+                </ul>
+                <p class="text-xs text-gray-500 mt-3">🎯 Tip: Apply for hostel immediately after fee payment - they fill up FAST!</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+                <h3 class="font-bold text-lg mb-3 flex items-center gap-2">
+                    <i class="fas fa-map-marker-alt text-funaab-green-600"></i> Off-Campus Options
+                </h3>
+                <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                    <li><strong>🏘️ OOPL (Olusegun Okeola):</strong> Close to back gate, popular</li>
+                    <li><strong>🏘️ Ilishan Road:</strong> More affordable, needs transport</li>
+                    <li><strong>🏘️ Oke-Aro:</strong> Distance, but cheaper rent</li>
+                    <li><strong>🏘️ Jibowu:</strong> Quiet area, good for serious students</li>
+                </ul>
+                <p class="text-xs text-gray-500 mt-3">💰 Current rent: ₦80k - ₦250k per session depending on location</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Continue with Academics, Finance, Health, Social, Transport, Tips sections -->
+
+    <!-- Download Guide Button -->
+    <div class="text-center mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
+        <a href="#" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-funaab-green-600 to-funaab-blue-600 text-white rounded-xl hover:shadow-lg transition-all hover:scale-105">
+            <i class="fas fa-download"></i> Download Complete PDF Guide
+        </a>
+        <p class="text-xs text-gray-500 mt-3">Save offline or share with friends</p>
+    </div>
+</div>
+
+<style>
+    .scroll-mt-20 {
+        scroll-margin-top: 80px;
+    }
+    .animate-fade-in {
+        animation: fadeInUp 0.5s ease-out forwards;
+    }
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+{% endblock %}

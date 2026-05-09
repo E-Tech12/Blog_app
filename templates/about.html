@@ -1,25 +1,98 @@
 {% extends "base.html" %}
 
+{% block title %}About FUNAAB Hub{% endblock %}
+
 {% block content %}
-
-<div class="about-container">
-    <h1>About DailyFlow</h1>
-    <h3>Your daily dose of insights, ideas, and inspiration.</h3>
-
-    <p>Welcome to <strong>DailyFlow</strong> — a space where ideas, creativity, and curiosity come alive. 
-       This blog was created to share simple, meaningful, and relatable content for anyone who enjoys 
-       learning something new every day.</p>
-
-    <p>Here, you’ll find posts on:</p>
-
-    <p>• Lifestyle and personal growth <br>
-       • Inspiration and consistency <br>
-       • Creativity and real-life experiences</p>
-
-    <p>DailyFlow is built on good vibes, growth, and continuous learning. Whether you're here to get inspired, 
-       discover something new, or enjoy a quick read, you’re always welcome.</p>
-
-    <p class="footer-note">Stay curious. Stay growing. Stay consistent.</p>
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="text-center mb-12 animate-fade-in">
+        <div class="inline-flex items-center gap-2 bg-green-100 dark:bg-green-900/30 px-4 py-2 rounded-full mb-4">
+            <i class="fas fa-university text-green-600"></i>
+            <span class="text-sm font-medium">About Us</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
+            FUNAAB Hub
+        </h1>
+        <div class="w-24 h-1 bg-gradient-to-r from-green-500 to-blue-500 mx-auto mt-4 rounded-full"></div>
+    </div>
+    
+    <div class="prose prose-lg dark:prose-invert max-w-none animate-fade-in-up">
+        <div class="bg-gradient-to-r from-green-50 to-blue-50 dark:from-gray-800 dark:to-gray-800 rounded-2xl p-8 mb-8">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-blue-500 rounded-2xl flex items-center justify-center">
+                    <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                </div>
+                <div>
+                    <p class="text-xl font-semibold italic">The heartbeat of FUNAAB campus</p>
+                </div>
+            </div>
+        </div>
+        
+        <h2>Welcome to FUNAAB Hub</h2>
+        <p>
+            <strong>FUNAAB Hub</strong> is the #1 student-run blog dedicated to the Federal University of Agriculture, Abeokuta (FUNAAB). We bring you the latest news, events, stories, and insights from around campus.
+        </p>
+        
+        <h2>What We Cover</h2>
+        <ul>
+            <li><strong>Campus News</strong> - Latest announcements and updates</li>
+            <li><strong>Student Life</strong> - Experiences, tips, and advice</li>
+            <li><strong>Academics</strong> - Study tips, departmental news</li>
+            <li><strong>Events</strong> - From matriculation to convocation</li>
+            <li><strong>Sports</strong> - FUNAAB sporting events and victories</li>
+            <li><strong>Alumni Stories</strong> - Where are they now?</li>
+        </ul>
+        
+        <div class="bg-gradient-to-r from-green-600 to-blue-600 rounded-xl p-6 my-8 text-center text-white">
+            <i class="fas fa-users text-4xl mb-3"></i>
+            <h3 class="text-xl font-bold mb-2">Join the FUNAAB Community</h3>
+            <p class="text-green-100 mb-4">Stay connected with thousands of FUNAAB students and alumni</p>
+            <div class="flex flex-wrap gap-3 justify-center">
+                <span class="px-3 py-1 bg-white/20 rounded-full text-sm">📢 Campus Updates</span>
+                <span class="px-3 py-1 bg-white/20 rounded-full text-sm">🎉 Events</span>
+                <span class="px-3 py-1 bg-white/20 rounded-full text-sm">📚 Academic Resources</span>
+            </div>
+        </div>
+        
+        <h2>Our Mission</h2>
+        <p>
+            To inform, inspire, and connect every FUNAABite through quality content that celebrates our unique university experience. Whether you're a freshman, graduating student, or alumnus, FUNAAB Hub is your home.
+        </p>
+        
+        <h2>Get Involved</h2>
+        <p>
+            Have a story to share? Want to write for FUNAAB Hub? We're always looking for student contributors!
+        </p>
+        <p>
+            📧 <strong>Email:</strong> hello@funaabhub.com<br>
+            🐦 <strong>Twitter/X:</strong> @funaabhub<br>
+            📷 <strong>Instagram:</strong> @funaabhub<br>
+            💬 <strong>WhatsApp:</strong> FUNAAB Hub Community Group
+        </p>
+        
+        <hr>
+        
+        <p class="text-center text-gray-500">
+            A FUNAABite. For FUNAABites. 💚💙
+        </p>
+    </div>
+    
+    <div class="text-center mt-12">
+        <a href="{{ url_for('main.index') }}" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-green-600 to-blue-600 text-white rounded-xl hover:shadow-lg transition-transform hover:scale-105">
+            <i class="fas fa-home"></i> Back to FUNAAB Hub
+        </a>
+    </div>
 </div>
 
+<style>
+    .animate-fade-in {
+        animation: fadeIn 0.6s ease-out forwards;
+    }
+    .animate-fade-in-up {
+        opacity: 0;
+        animation: fadeInUp 0.6s ease-out forwards;
+        animation-delay: 0.2s;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+</style>
 {% endblock %}

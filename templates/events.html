@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}Event Calendar - What's Happening at FUNAAB{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <!-- Header -->
+    <div class="text-center mb-10">
+        <div class="inline-flex items-center gap-2 bg-funaab-green-100 dark:bg-funaab-green-900/30 px-4 py-2 rounded-full mb-4">
+            <i class="fas fa-calendar-alt text-funaab-green-600"></i>
+            <span class="text-sm font-medium">Stay Updated</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-funaab-green-600 to-funaab-blue-600 bg-clip-text text-transparent">
+            FUNAAB Calendar
+        </h1>
+        <p class="text-gray-600 dark:text-gray-400 mt-3">Never miss an important date or event on campus</p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="flex flex-wrap gap-2 justify-center mb-8">
+        <button onclick="filterEvents('all')" class="filter-btn active px-4 py-2 rounded-full bg-funaab-green-600 text-white text-sm">All Events</button>
+        <button onclick="filterEvents('academic')" class="filter-btn px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm hover:bg-funaab-green-100">📚 Academic</button>
+        <button onclick="filterEvents('social')" class="filter-btn px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm hover:bg-funaab-green-100">🎉 Social</button>
+        <button onclick="filterEvents('sports')" class="filter-btn px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm hover:bg-funaab-green-100">⚽ Sports</button>
+        <button onclick="filterEvents('religious')" class="filter-btn px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm hover:bg-funaab-green-100">⛪ Religious</button>
+    </div>
+
+    <!-- Important Dates Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+        <div class="bg-gradient-to-r from-orange-500 to-red-500 rounded-xl p-4 text-white text-center">
+            <i class="fas fa-exclamation-triangle text-2xl mb-2"></i>
+            <p class="text-sm opacity-90">Registration Deadline</p>
+            <p class="text-2xl font-bold">March 15, 2025</p>
+        </div>
+        <div class="bg-gradient-to-r from-funaab-green-500 to-funaab-green-600 rounded-xl p-4 text-white text-center">
+            <i class="fas fa-pen-fancy text-2xl mb-2"></i>
+            <p class="text-sm opacity-90">Matriculation</p>
+            <p class="text-2xl font-bold">April 5, 2025</p>
+        </div>
+        <div class="bg-gradient-to-r from-funaab-blue-500 to-funaab-blue-600 rounded-xl p-4 text-white text-center">
+            <i class="fas fa-book-open text-2xl mb-2"></i>
+            <p class="text-sm opacity-90">Exams Begin</p>
+            <p class="text-2xl font-bold">June 10, 2025</p>
+        </div>
+    </div>
+
+    <!-- Events List -->
+    <div class="space-y-4" id="eventsContainer">
+        <!-- Sample events - make these dynamic from database -->
+        <div class="event-card bg-white dark:bg-gray-800 rounded-xl p-5 shadow-lg hover:shadow-xl transition" data-type="academic">
+            <div class="flex flex-wrap gap-4 items-start">
+                <div class="w-16 text-center">
+                    <div class="bg-funaab-green-100 dark:bg-funaab-green-900/30 rounded-lg p-2">
+                        <div class="text-xs text-funaab-green-600 font-semibold">MAR</div>
+                        <div class="text-2xl font-bold">15</div>
+                    </div>
+                </div>
+                <div class="flex-1">
+                    <h3 class="font-bold text-lg">Course Registration Deadline</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mt-1">Last day to register for first semester courses. Late registration attracts extra fees.</p>
+                    <div class="flex flex-wrap gap-3 mt-3 text-xs text-gray-500">
+                        <span><i class="fas fa-map-marker-alt"></i> Online Portal</span>
+                        <span><i class="fas fa-clock"></i> 11:59 PM</span>
+                        <span class="px-2 py-0.5 bg-funaab-green-100 text-funaab-green-700 rounded-full">Academic</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="event-card bg-white dark:bg-gray-800 rounded-xl p-5 shadow-lg hover:shadow-xl transition" data-type="social">
+            <div class="flex flex-wrap gap-4 items-start">
+                <div class="w-16 text-center">
+                    <div class="bg-funaab-green-100 dark:bg-funaab-green-900/30 rounded-lg p-2">
+                        <div class="text-xs text-funaab-green-600 font-semibold">MAR</div>
+                        <div class="text-2xl font-bold">20</div>
+                    </div>
+                </div>
+                <div class="flex-1">
+                    <h3 class="font-bold text-lg">Fresher's Night</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mt-1">Welcome party for all new students. Meet fellow freshers and upperclassmen.</p>
+                    <div class="flex flex-wrap gap-3 mt-3 text-xs text-gray-500">
+                        <span><i class="fas fa-map-marker-alt"></i> Student Union Building</span>
+                        <span><i class="fas fa-clock"></i> 5:00 PM - 10:00 PM</span>
+                        <span class="px-2 py-0.5 bg-purple-100 text-purple-700 rounded-full">Social</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="event-card bg-white dark:bg-gray-800 rounded-xl p-5 shadow-lg hover:shadow-xl transition" data-type="sports">
+            <div class="flex flex-wrap gap-4 items-start">
+                <div class="w-16 text-center">
+                    <div class="bg-funaab-green-100 dark:bg-funaab-green-900/30 rounded-lg p-2">
+                        <div class="text-xs text-funaab-green-600 font-semibold">APR</div>
+                        <div class="text-2xl font-bold">5</div>
+                    </div>
+                </div>
+                <div class="flex-1">
+                    <h3 class="font-bold text-lg">Matriculation Ceremony</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mt-1">Official induction of new students. Formal gown required.</p>
+                    <div class="flex flex-wrap gap-3 mt-3 text-xs text-gray-500">
+                        <span><i class="fas fa-map-marker-alt"></i> University Auditorium</span>
+                        <span><i class="fas fa-clock"></i> 10:00 AM</span>
+                        <span class="px-2 py-0.5 bg-funaab-green-100 text-funaab-green-700 rounded-full">Academic</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to Calendar Button -->
+    <div class="text-center mt-8">
+        <button class="px-6 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg text-sm hover:bg-funaab-green-100 transition">
+            <i class="fab fa-google"></i> Add to Google Calendar
+        </button>
+    </div>
+
+    <!-- Suggest Event -->
+    <div class="mt-10 p-5 bg-gradient-to-r from-funaab-green-50 to-funaab-blue-50 dark:from-gray-800 dark:to-gray-800 rounded-xl">
+        <div class="text-center">
+            <i class="fas fa-bullhorn text-funaab-green-600 text-2xl mb-2"></i>
+            <h3 class="font-bold">Know about an event?</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400">Help keep the calendar updated for everyone</p>
+            <a href="#" class="inline-block mt-3 px-4 py-2 bg-funaab-green-600 text-white rounded-lg text-sm hover:bg-funaab-green-700">
+                Suggest an Event
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function filterEvents(type) {
+        const events = document.querySelectorAll('.event-card');
+        const buttons = document.querySelectorAll('.filter-btn');
+        
+        buttons.forEach(btn => {
+            btn.classList.remove('bg-funaab-green-600', 'text-white');
+            btn.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-300');
+        });
+        
+        event.target.classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-300');
+        event.target.classList.add('bg-funaab-green-600', 'text-white');
+        
+        events.forEach(event => {
+            if (type === 'all' || event.dataset.type === type) {
+                event.style.display = 'block';
+            } else {
+                event.style.display = 'none';
+            }
+        });
+    }
+</script>
+{% endblock %}

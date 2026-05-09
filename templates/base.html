@@ -1,192 +1,759 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>{% block title %}Blog Homepage{% endblock %}</title>
-
-    <!-- LINK CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="{% block meta_description %}FUNAAB Hub - Campus news, student stories, and everything at FUNAAB{% endblock %}">
+    <title>{% block title %}FUNAAB Hub{% endblock %}</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="manifest" href="app/static/manifest.json">
+    <meta name="theme-color" content="#4caf50">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%234caf50'/%3E%3Ctext x='50' y='67' font-size='50' text-anchor='middle' fill='white' font-weight='bold'%3EFH%3C/text%3E%3C/svg%3E">
+    
+<script>
+    tailwind.config = {
+        darkMode: 'class',
+        theme: {
+            extend: {
+                colors: {
+                    'funaab-green': {
+                        50: '#e8f5e9', 100: '#c8e6c9', 200: '#a5d6a7', 300: '#81c784',
+                        400: '#66bb6a', 500: '#4caf50', 600: '#43a047', 700: '#388e3c',
+                        800: '#2e7d32', 900: '#1b5e20',
+                    },
+                    'funaab-blue': {
+                        50: '#e3f2fd', 100: '#bbdefb', 200: '#90caf9', 300: '#64b5f6',
+                        400: '#42a5f5', 500: '#2196f3', 600: '#1e88e5', 700: '#1976d2',
+                        800: '#1565c0', 900: '#0d47a1',
+                    },
+                    'funaab-gold': { 500: '#ffc107', 600: '#ffb300', 700: '#ffa000' },
+                    'funaab-brown': { 500: '#795548', 600: '#6d4c41' }
+                },
+                fontFamily: { 'sans': ['Inter', 'system-ui', 'sans-serif'] },
+                animation: {
+                    'fade-in': 'fadeIn 0.5s ease-in-out',
+                    'slide-up': 'slideUp 0.3s ease-out',
+                    'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    'bounce-slow': 'bounce 2s infinite',
+                },
+                keyframes: {
+                    fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                    slideUp: { '0%': { transform: 'translateY(20px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
+                }
+            }
+        }
+    }
+</script>
+    
+    <style>
+        * { -webkit-tap-highlight-color: transparent; }
+        body { overflow-x: hidden; width: 100%; }
+        .prose { max-width: 100%; }
+        .prose img { max-width: 100%; height: auto; }
+        
+        @media (max-width: 640px) {
+            button, a, [role="button"] { min-height: 44px; min-width: 44px; }
+            input, select, textarea { font-size: 16px !important; }
+        }
+        
+        .animate-gradient {
+            background-size: 200% auto;
+            animation: gradientShift 3s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        ::selection { background: rgba(76, 175, 80, 0.3); color: #1b5e20; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    </style>
+    
+    {% block extra_head %}{% endblock %}
 </head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 overflow-x-hidden">
+    
+    <!-- Header -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-gray-900/80 border-b border-gray-200 dark:border-gray-800">
+        <nav class="w-full px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
+            <div class="flex justify-between items-center">
+                <a href="{{ url_for('main.index') }}" class="text-xl sm:text-2xl font-black bg-gradient-to-r from-funaab-green-600 to-funaab-blue-600 bg-clip-text text-transparent">
+                    FUNAAB Hub
+                </a>
+                
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                    <a href="{{ url_for('main.index') }}" class="font-medium hover:text-funaab-green-600 transition">Home</a>
+                    <a href="{{ url_for('main.categories') }}" class="font-medium hover:text-funaab-green-600 transition">Categories</a>
+                    <a href="{{ url_for('main.about') }}" class="font-medium hover:text-funaab-green-600 transition">About</a>
+                    <a href="{{ url_for('main.freshers_guide') }}" class="font-medium hover:text-funaab-green-600 transition">Fresher's Guide</a>
+                    <a href="{{ url_for('main.events') }}" class="font-medium hover:text-funaab-green-600 transition">Calendar</a>
+                </div>
+                
+                <!-- Right side icons -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <button id="searchToggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition min-w-[44px]">
+                        <i class="fas fa-search text-gray-600 dark:text-gray-400"></i>
+                    </button>
+                    
+                    <button id="darkModeToggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition min-w-[44px]">
+                        <i class="fas fa-moon text-gray-600 dark:text-gray-400 hidden dark:inline"></i>
+                        <i class="fas fa-sun text-gray-600 dark:text-gray-400 inline dark:hidden"></i>
+                    </button>
 
-<body>
-    <header></header>
-
-
-<div class="navbar">
-    {% if current_user.is_authenticated %}
-        <h1 class="welcome-heading">Welcome to Dailyflow Hub</h1>
-    {% endif %}
-    <ul>
-        {% if current_user.is_authenticated %}
-            <li><a href="{{ url_for('create_blog') }}">Create Blog</a></li>
-            <li><a href="{{ url_for('logout') }}">Logout</a></li>
-            <li><a href="{{ url_for('homee') }}">Home</a></li>
-        {% else %}
-            <li><a href="{{ url_for('login') }}">Login</a></li>
-            <li><a href="{{ url_for('signup') }}">Signup</a></li>
+                    <button id="enableNotifications" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition min-w-[44px] relative">
+                        <i class="fas fa-bell text-gray-600 dark:text-gray-400"></i>
+                    </button>
+                    
+                    <button id="mobileMenuToggle" class="md:hidden p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition min-w-[44px]">
+                        <i class="fas fa-bars text-gray-600 dark:text-gray-400 text-xl"></i>
+                    </button>
+                    
+                    {% if request.args.get('secret') == 'mysecretadminkey123' %}
+                    <a href="{{ url_for('admin.dashboard') }}?secret=mysecretadminkey123" class="hidden sm:inline-block px-3 py-1.5 sm:px-4 sm:py-2 bg-gradient-to-r from-funaab-green-600 to-funaab-blue-600 text-white rounded-lg hover:shadow-lg transition text-sm font-medium">
+                        <i class="fas fa-crown mr-1 sm:mr-2"></i>Admin
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Search bar -->
+            <div id="searchBar" class="hidden mt-3 w-full">
+                <form action="{{ url_for('main.search') }}" method="GET" class="relative w-full">
+                    <input type="text" name="q" placeholder="Search articles..." 
+                           class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-800 rounded-xl border-0 focus:ring-2 focus:ring-funaab-green-500 outline-none text-base">
+                    <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-funaab-green-600 p-2">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-3 pt-3 border-t border-gray-200 dark:border-gray-700 w-full">
+                <div class="flex flex-col space-y-2">
+                    <a href="{{ url_for('main.index') }}" class="px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition font-medium text-base">
+                        <i class="fas fa-home mr-3 w-5"></i> Home
+                    </a>
+                    <a href="{{ url_for('main.categories') }}" class="px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition font-medium text-base">
+                        <i class="fas fa-tags mr-3 w-5"></i> Categories
+                    </a>
+                    <a href="{{ url_for('main.about') }}" class="px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition font-medium text-base">
+                        <i class="fas fa-info-circle mr-3 w-5"></i> About
+                    </a>
+                    <a href="{{ url_for('main.freshers_guide') }}" class="px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition font-medium text-base">
+                        <i class="fas fa-graduation-cap mr-3 w-5"></i> Fresher's Guide
+                    </a>
+                    <a href="{{ url_for('main.events') }}" class="px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition font-medium text-base">
+                        <i class="fas fa-calendar-alt mr-3 w-5"></i> Calendar
+                    </a>
+                    {% if request.args.get('secret') == 'mysecretadminkey123' %}
+                    <a href="{{ url_for('admin.dashboard') }}?secret=mysecretadminkey123" class="px-4 py-3 rounded-lg bg-gradient-to-r from-funaab-green-600 to-funaab-blue-600 text-white transition font-medium text-base mt-2">
+                        <i class="fas fa-crown mr-3 w-5"></i> Admin Panel
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="fixed top-20 right-2 sm:right-4 z-50 space-y-2 max-w-[calc(100%-1rem)] sm:max-w-md">
+                {% for category, message in messages %}
+                    <div class="px-4 py-3 rounded-lg shadow-lg animate-slide-up {% if category == 'success' %}bg-green-500 text-white{% else %}bg-red-500 text-white{% endif %} text-sm sm:text-base break-words">
+                        <i class="fas {% if category == 'success' %}fa-check-circle{% else %}fa-exclamation-circle{% endif %} mr-2"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
         {% endif %}
-        <li><a href="{{ url_for('about') }}">About</a></li>
-    </ul>
-</div>
-
-
-<!-- PAGE-SPECIFIC CONTENT -->
-{% block content %}
-<main>
-  <h1 class="blog-heading">Explore the Latest Articles and Trends</h1>
-<div class="main-container">
-
-    <!-- Row 1 -->
-    <div class="post right">
-        <img src="{{ url_for('static', filename='images/Renewable.jpg') }}" alt="Renewable energy image">
-        <h3>Exploring the Future of Renewable Energy</h3>
-        <h4>Date: Nov 10, 2025</h4>
-        <p>Description: Renewable energy is reshaping the way we power our world. From solar panels to wind turbines, 
-        discover how innovation is driving a sustainable future for generations to come.</p>
-        <p>Author: Jane Doe</p>
-    </div>
-
-    <div class="post left">
-        <img src="{{ url_for('static', filename='images/Protips.jpg') }}" alt="Productivity Tips image">
-        <h3>10 Tips for Boosting Productivity at Work</h3>
-        <h4>Date: Nov 11, 2025</h4>
-        <p>Description: Struggling to stay focused? Learn 10 practical tips that can help you manage your time efficiently, 
-        reduce stress, and achieve your goals faster.</p>
-        <p>Author: Eric Adeoluwa</p>
-    </div>
-
-    <!-- Row 2 -->
-    <div class="post right">
-        <img src="{{ url_for('static', filename='images/Cryptocurrency.jpg') }}" alt="Cryptocurrency image">
-        <h3>A Beginner’s Guide to Cryptocurrency</h3>
-        <h4>Date: Nov 12, 2025</h4>
-        <p>Description: Cryptocurrency is more than just Bitcoin. Explore the basics of digital currencies,
-         how they work, and what you need to know before investing.</p>
-        <p>Author: John Smith</p>
-    </div>
-
-    <div class="post left">
-        <img src="{{ url_for('static', filename='images/Mindful.jpg') }}" alt="Mindful Living">
-        <h3>The Art of Mindful Living</h3>
-        <h4>Date: Nov 09, 2025</h4>
-        <p>Description: Mindfulness is the key to a balanced life. Learn simple practices that can help you stay present, reduce anxiety, 
-        and enjoy life’s small moments.</p>
-        <p>Author: Sarah Lee</p>
-    </div>
-
-    <!-- Row 3 -->
-    <div class="post right">
-        <img src="{{ url_for('static', filename='images/Traveling.jpg') }}" alt="Adventure Travel">
-        <h3>Top 5 Destinations for Adventure Travel</h3>
-        <h4>Date: Nov 08, 2025</h4>
-        <p>Description: From hiking through lush rainforests to diving into crystal-clear waters, 
-        explore five breathtaking destinations that satisfy every adventurer’s soul.</p>
-        <p>Author: Mark Johnson</p>
-    </div>
-
-    <div class="post left">
-        <img src="{{ url_for('static', filename='images/Sustainable.jpg') }}" alt="Sustainable Fashion">
-        <h3>Sustainable Fashion: How to Dress Responsibly</h3>
-        <h4>Date: Nov 18, 2025</h4>
-        <p>Description: Learn how to make fashion choices that are environmentally friendly and ethical without sacrificing style.</p>
-        <p>Author: Kevin Scott</p>
-    </div>
-
-    <!-- Row 4 -->
-    <div class="post right">
-        <img src="{{ url_for('static', filename='images/Productivity.jpg') }}" alt="Mobile Apps to Boost Productivity">
-        <h3>Mobile Apps to Boost Productivity</h3>
-        <h4>Date: Nov 17, 2025</h4>
-        <p>Description: From task managers to note-taking apps, explore the best mobile tools to stay organized and get more done every day.</p>
-        <p>Author: Sophia Adams</p>
-    </div>
-
-    <div class="post left">
-        <img src="{{ url_for('static', filename='images/Finance.jpg') }}" alt="Personal Finance">
-        <h3>The Ultimate Guide to Personal Finance</h3>
-        <h4>Date: Nov 16, 2025</h4>
-        <p>Description: Take control of your money with practical tips on budgeting, saving, and investing to secure your financial future.</p>
-        <p>Author: David King</p>
-    </div>
-
-    <!-- Row 5 -->
-    <div class="post right">
-        <img src="{{ url_for('static', filename='images/Yoga.jpg') }}" alt="Yoga Routine for Stress Relief">
-        <h3>Beginner’s Yoga Routine for Stress Relief</h3>
-        <h4>Date: Nov 15, 2025</h4>
-        <p>Description: Reduce stress and improve flexibility with a simple yoga routine suitable for beginners. Learn easy poses you can do at home.</p>
-        <p>Author: Emily White</p>
-    </div>
-
-    <div class="post left">
-        <img src="{{ url_for('static', filename='images/Eating.jpg') }}" alt="Healthy Eating on a Budget">
-        <h3>Healthy Eating on a Budget</h3>
-        <h4>Date: Nov 15, 2025</h4>
-        <p>Description: Eating healthy doesn’t have to be expensive. Discover simple meal planning strategies that save money while keeping your diet nutritious.</p>
-        <p>Author: Michael Green</p>
-    </div>
-
-    <!-- Row 6 (last single post) -->
-    <div class="post right">
-        <img src="{{ url_for('static', filename='images/Ai.jpg') }}" alt="AI Job Market">
-        <h3>How AI is Changing the Job Market</h3>
-        <h4>Date: Nov 15, 2025</h4>
-        <p>Description: Artificial intelligence is transforming industries across the globe. Learn how AI is creating new opportunities and reshaping careers.</p>
-        <p>Author: Michael Green</p>
-    </div>
-
-    <div class="post left">
-        <img src="{{ url_for('static', filename='images/Trump.jpg') }}" alt="Consistency Matters More Than Motivation">
-        <h3>Consistency Matters More Than Motivation</h3>
-        <h4>Date: Nov 12, 2025</h4>
-        <p>Description:Most people wait until they “feel motivated” before they take action, 
-          but motivation comes and goes. What truly creates progress is consistency. 
-          Even small daily efforts add up over time.You don’t need to be perfect — you just need to show up.
-           When you stay consistent, growth becomes natural, and results become inevitable.</p>
-        <p>Author: Donald Trump </p>
-    </div>
-
-</div>
-{% block footer%}
-
-<footer>
-    <hr>
-    Author: Adeoluwa<br>
-    &copy; Copyright reserved<br>
-    <small><a href="mailto:adediraneric592@gmail.com">adediraneric592@gmail.com</a></small>
-</footer>
-{% endblock %}
-
-</main>
-{% endblock %}
-
-<footer>
-    <div class="footer-container">
-
-        <div class="footer-section">
-            <h4>Quick Links</h4>
-            <a href="{{ url_for('homee') }}">Home</a>
-            <a href="{{ url_for('about') }}">About</a>
+    {% endwith %}
+    
+    <!-- Main Content -->
+    <main class="w-full min-h-screen">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Push Notification Widget -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+        <div class="bg-gradient-to-r from-funaab-green-50 to-funaab-blue-50 dark:from-gray-800 dark:to-gray-800 rounded-xl p-5 shadow-lg">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-funaab-green-500 to-funaab-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-bell text-white"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">Get Instant Updates</h4>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">Never miss a new post or event. Get notified right in your browser.</p>
+                    </div>
+                </div>
+                <button id="enableNotificationsWidget" class="px-5 py-2.5 bg-funaab-green-600 text-white rounded-lg text-sm hover:bg-funaab-green-700 transition font-medium whitespace-nowrap">
+                    <i class="fas fa-bell mr-2"></i> Enable Notifications
+                </button>
+            </div>
         </div>
-
-        <div class="footer-section">
-            <h4>Contact Us</h4>
-            <p>Email: support@adediraneric592.com</p>
-            <p>Phone: +234 9011 499 918</p>
-            <p>Location: Ogun State, Nigeria</p>
-        </div>
-
-        <div class="footer-section">
-            <h4>About This Site</h4>
-            <p>Delivering fast and secure web experiences for everyone.</p>
-        </div>
-
     </div>
 
-    <div class="footer-bottom">
-        <p>Made with ❤️ using Flask</p>
-    </div>
-</footer>
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 mt-8 sm:mt-12">
+        <div class="w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+                <div class="sm:col-span-2">
+                    <h3 class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-funaab-green-600 to-funaab-blue-600 bg-clip-text text-transparent">FUNAAB Hub</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mt-2 text-sm sm:text-base">The heartbeat of FUNAAB campus. News, stories, and guides for every FUNAABite.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3">Explore</h4>
+                    <ul class="space-y-2 text-gray-600 dark:text-gray-400 text-sm">
+                        <li><a href="{{ url_for('main.index') }}" class="hover:text-funaab-green-600 transition">Latest Posts</a></li>
+                        <li><a href="{{ url_for('main.freshers_guide') }}" class="hover:text-funaab-green-600 transition">Fresher's Guide</a></li>
+                        <li><a href="{{ url_for('main.events') }}" class="hover:text-funaab-green-600 transition">Event Calendar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3">Connect</h4>
+                    <ul class="space-y-2 text-gray-600 dark:text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-funaab-green-600 transition">Twitter</a></li>
+                        <li><a href="#" class="hover:text-funaab-green-600 transition">Instagram</a></li>
+                        <li><a href="#" class="hover:text-funaab-green-600 transition">Submit a Story</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 dark:border-gray-800 mt-6 sm:mt-8 pt-6 sm:pt-8 text-center text-gray-500 text-xs sm:text-sm">
+                <p>&copy; 2026 FUNAAB Hub. Built with 💚💙 for FUNAABites.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Dark mode
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.documentElement.classList.add('dark');
+        }
+        if (darkModeToggle) {
+            darkModeToggle.addEventListener('click', () => {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('darkMode', 'disabled');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('darkMode', 'enabled');
+                }
+            });
+        }
+        
+        // Search toggle
+        const searchToggle = document.getElementById('searchToggle');
+        const searchBar = document.getElementById('searchBar');
+        if (searchToggle) {
+            searchToggle.addEventListener('click', () => {
+                searchBar.classList.toggle('hidden');
+                if (!searchBar.classList.contains('hidden')) {
+                    searchBar.querySelector('input')?.focus();
+                }
+            });
+        }
+        
+        // Mobile menu toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuToggle) {
+            mobileMenuToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+        
+        // Auto-hide flash messages
+        setTimeout(() => {
+            document.querySelectorAll('.fixed.top-20.right-2 > div, .fixed.top-20.right-4 > div').forEach(el => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            });
+        }, 3000);
+    </script>
+    
+    <!-- SIMPLE NOTIFICATION SYSTEM (One file only) -->
+    <script>
+        // SIMPLE WORKING NOTIFICATIONS - NO SERVICE WORKER COMPLEXITY
+        
+        // Check if browser supports notifications
+        const isNotificationSupported = 'Notification' in window;
+        
+        // Enhanced notification request function (add to your existing script)
+        async function requestNotificationPerm() {
+
+            if (!('serviceWorker' in navigator)) {
+                alert('Service Worker not supported');
+                return;
+            }
+
+            if (!('PushManager' in window)) {
+                alert('Push notifications not supported');
+                return;
+            }
+
+            try {
+
+                // Register service worker
+                const registration = await navigator.serviceWorker.register('app/static/sw.js');
+
+                console.log('SW registered');
+
+                // Ask notification permission
+                const permission = await Notification.requestPermission();
+
+                if (permission !== 'granted') {
+                    alert('Notification permission denied');
+                    return;
+                }
+
+                // Subscribe user
+                const subscription = await registration.pushManager.subscribe({
+                    userVisibleOnly: true,
+
+                    applicationServerKey: urlBase64ToUint8Array(
+                        '{{ config["VAPID_PUBLIC_KEY"] }}'
+                    )
+                });
+
+                console.log('Push subscription:', subscription);
+
+                // Save subscription to backend
+                await fetch('/subscribe', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(subscription)
+                });
+
+                localStorage.setItem('notifications_enabled', 'true');
+
+                updateBellIcon(true);
+
+                alert('Push notifications enabled!');
+
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+
+            function urlBase64ToUint8Array(base64String) {
+
+            const padding = '='.repeat((4 - base64String.length % 4) % 4);
+
+            const base64 = (base64String + padding)
+                .replace(/-/g, '+')
+                .replace(/_/g, '/');
+
+            const rawData = window.atob(base64);
+
+            return Uint8Array.from([...rawData].map(char => char.charCodeAt(0)));
+        }
+                    
+            Notification.requestPermission().then(function(permission) {
+                if (permission === 'granted') {
+                    localStorage.setItem('notifications_enabled', 'true');
+                    updateBellIcon(true);
+                    new Notification('🔔 FUNAAB Hub', {
+                        body: 'You will now receive updates about new posts and events!',
+                        icon: '/static/favicon.ico'
+                    });
+                } else {
+                    localStorage.setItem('notifications_enabled', 'false');
+                    updateBellIcon(false);
+                    if (isIPhone() && !isInStandaloneMode()) {
+                        showNotificationInstructions();
+                    }
+                }
+            });
+        };
+        
+        // Function to disable notifications
+        window.disableNotifications = function() {
+            localStorage.setItem('notifications_enabled', 'false');
+            updateBellIcon(false);
+            if (Notification.permission === 'granted') {
+                new Notification('🔕 Notifications Disabled', {
+                    body: 'You have turned off notifications.',
+                    icon: '/static/favicon.ico'
+                });
+            }
+                };
+                
+        function updateBellIcon(enabled) {
+            const bellBtn = document.getElementById('enableNotifications');
+            const widgetBtn = document.getElementById('enableNotificationsWidget');
+
+            if (bellBtn) {
+                // FIXED LOGIC
+                if (enabled) {
+                    // Notifications ON
+                    bellBtn.innerHTML =
+                        '<i class="fas fa-bell text-green-600 dark:text-green-400"></i>';
+                } else {
+                    // Notifications OFF
+                    bellBtn.innerHTML =
+                        '<i class="fas fa-bell-slash text-gray-600 dark:text-gray-400"></i>';
+                }
+            }
+
+            if (widgetBtn) {
+                if (enabled) {
+                    widgetBtn.innerHTML =
+                        '<i class="fas fa-bell mr-2"></i> Notifications Enabled';
+
+                    widgetBtn.classList.remove(
+                        'bg-funaab-green-600',
+                        'hover:bg-funaab-green-700'
+                    );
+
+                    widgetBtn.classList.add(
+                        'bg-green-600',
+                        'hover:bg-green-700'
+                    );
+
+                } else {
+                    widgetBtn.innerHTML =
+                        '<i class="fas fa-bell-slash mr-2"></i> Enable Notifications';
+
+                    widgetBtn.classList.remove(
+                        'bg-green-600',
+                        'hover:bg-green-700'
+                    );
+
+                    widgetBtn.classList.add(
+                        'bg-funaab-green-600',
+                        'hover:bg-funaab-green-700'
+                    );
+                }
+            }
+        }
+        
+        // Initialize notifications on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedStatus = localStorage.getItem('notifications_enabled');
+            const isEnabled = savedStatus === 'true' && Notification.permission === 'granted';
+            updateBellIcon(isEnabled);
+            
+            // Bell button click handler
+            const bellBtn = document.getElementById('enableNotifications');
+            if (bellBtn) {
+                bellBtn.addEventListener('click', function() {
+                    const currentStatus = localStorage.getItem('notifications_enabled') === 'true' && Notification.permission === 'granted';
+                    if (currentStatus) {
+                        window.disableNotifications();
+                    } else {
+                        window.requestNotificationPerm();
+                    }
+                });
+            }
+            
+            // Widget button click handler
+            const widgetBtn = document.getElementById('enableNotificationsWidget');
+            if (widgetBtn) {
+                widgetBtn.addEventListener('click', function() {
+                    const currentStatus = localStorage.getItem('notifications_enabled') === 'true' && Notification.permission === 'granted';
+                    if (currentStatus) {
+                        window.disableNotifications();
+                    } else {
+                        window.requestNotificationPerm();
+                    }
+                });
+            }
+        });
+        
+        // Function to send notification (call this when new post is created)
+        window.sendFunaabNotification = function(title, postUrl) {
+            if (localStorage.getItem('notifications_enabled') === 'true' && Notification.permission === 'granted') {
+                const notification = new Notification('📝 New on FUNAAB Hub', {
+                    body: title,
+                    icon: '/static/favicon.ico',
+                    data: { url: postUrl }
+                });
+                notification.onclick = function() {
+                    window.focus();
+                    window.location.href = this.data.url;
+                };
+            }
+        };
+        
+        console.log('Notification system ready');
+    </script>
+    
+
+    <!-- iPhone PWA Notification Instructions -->
+<script>
+    // Detect iPhone/iOS users
+    function isIPhone() {
+        return /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    }
+    
+    // Check if app is running in standalone mode (added to home screen)
+    function isInStandaloneMode() {
+        return (window.matchMedia('(display-mode: standalone)').matches) || 
+               (navigator.standalone === true);
+    }
+    
+    // Show instructions for iPhone users
+    function showNotificationInstructions() {
+        if (!isIPhone()) return;
+        
+        // Check if they've already seen the instructions
+        const hasSeenInstructions = localStorage.getItem('seen_iphone_notification_guide');
+        if (hasSeenInstructions) return;
+        
+        // Check if already in standalone mode
+        if (isInStandaloneMode()) return;
+        
+        // Show modal with instructions
+        const modalHtml = `
+            <div id="pwaInstructionsModal" class="fixed inset-0 bg-black/70 z-[100] flex items-center justify-center p-4" style="animation: fadeIn 0.3s ease-out;">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl max-w-md w-full p-6 shadow-2xl" style="animation: slideUp 0.3s ease-out;">
+                    <div class="text-center mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-br from-funaab-green-500 to-funaab-blue-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-bell text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Get Notifications on iPhone</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">To receive push notifications on your iPhone, you need to install FUNAAB Hub on your home screen first.</p>
+                    </div>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="flex items-start gap-3">
+                            <div class="w-7 h-7 bg-funaab-green-100 dark:bg-funaab-green-900/30 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="text-funaab-green-600 font-bold text-sm">1</span>
+                            </div>
+                            <div>
+                                <p class="font-medium text-sm">Open this page in <strong class="text-funaab-green-600">Safari</strong></p>
+                                <p class="text-xs text-gray-500">Make sure you're using Safari browser, not Chrome or others</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-3">
+                            <div class="w-7 h-7 bg-funaab-green-100 dark:bg-funaab-green-900/30 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="text-funaab-green-600 font-bold text-sm">2</span>
+                            </div>
+                            <div>
+                                <p class="font-medium text-sm">Tap the <i class="fas fa-share-alt text-funaab-blue-500"></i> <strong>Share</strong> button</p>
+                                <p class="text-xs text-gray-500">It's at the bottom of the screen</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-3">
+                            <div class="w-7 h-7 bg-funaab-green-100 dark:bg-funaab-green-900/30 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="text-funaab-green-600 font-bold text-sm">3</span>
+                            </div>
+                            <div>
+                                <p class="font-medium text-sm">Scroll down and tap <strong>Add to Home Screen</strong></p>
+                                <p class="text-xs text-gray-500">Then tap "Add" in the top right</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-3">
+                            <div class="w-7 h-7 bg-funaab-green-100 dark:bg-funaab-green-900/30 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="text-funaab-green-600 font-bold text-sm">4</span>
+                            </div>
+                            <div>
+                                <p class="font-medium text-sm">Open FUNAAB Hub from your <strong>home screen</strong></p>
+                                <p class="text-xs text-gray-500">Look for the FUNAAB Hub icon on your iPhone</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-3">
+                            <div class="w-7 h-7 bg-funaab-green-100 dark:bg-funaab-green-900/30 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="text-funaab-green-600 font-bold text-sm">5</span>
+                            </div>
+                            <div>
+                                <p class="font-medium text-sm">Tap the Bell icon again and <strong>Allow</strong> notifications</p>
+                                <p class="text-xs text-gray-500">That's it! You'll get updates now</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-funaab-green-50 dark:bg-funaab-green-900/20 rounded-lg p-3 mb-5">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-funaab-green-600"></i>
+                            <span class="text-xs text-gray-700 dark:text-gray-300">After installing, notifications will work even when the app is closed!</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-3">
+                        <button id="closeInstructionsBtn" class="flex-1 px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg text-sm font-medium hover:bg-gray-300 transition">
+                            Close
+                        </button>
+                        <button id="dontShowAgainBtn" class="flex-1 px-4 py-2 bg-gradient-to-r from-funaab-green-600 to-funaab-blue-600 text-white rounded-lg text-sm font-medium hover:opacity-90 transition">
+                            Don't show again
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        // Add modal to body
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        
+        // Add styles for animations if not already present
+        if (!document.querySelector('#pwaModalStyles')) {
+            const style = document.createElement('style');
+            style.id = 'pwaModalStyles';
+            style.textContent = `
+                @keyframes fadeIn {
+                    from { opacity: 0; }
+                    to { opacity: 1; }
+                }
+                @keyframes slideUp {
+                    from { transform: translateY(30px); opacity: 0; }
+                    to { transform: translateY(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Handle close buttons
+        document.getElementById('closeInstructionsBtn')?.addEventListener('click', () => {
+            document.getElementById('pwaInstructionsModal')?.remove();
+        });
+        
+        document.getElementById('dontShowAgainBtn')?.addEventListener('click', () => {
+            localStorage.setItem('seen_iphone_notification_guide', 'true');
+            document.getElementById('pwaInstructionsModal')?.remove();
+        });
+        
+        // Close modal when clicking outside
+        document.getElementById('pwaInstructionsModal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'pwaInstructionsModal') {
+                e.target.remove();
+            }
+        });
+    }
+    
+    // Also show a small banner for iPhone users not in standalone mode
+    function showInstallBanner() {
+        if (!isIPhone()) return;
+        if (isInStandaloneMode()) return;
+        
+        const hasSeenBanner = localStorage.getItem('seen_iphone_banner');
+        if (hasSeenBanner) return;
+        
+        const bannerHtml = `
+            <div id="installBanner" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-sm z-50 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border-l-4 border-funaab-green-500 animate-slide-up">
+                <div class="p-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-funaab-green-500 to-funaab-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-mobile-alt text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm">Get Notifications on iPhone</h4>
+                            <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">Add FUNAAB Hub to your home screen to receive push notifications</p>
+                            <div class="flex gap-2 mt-3">
+                                <button id="installBannerAction" class="px-3 py-1.5 bg-funaab-green-600 text-white rounded-lg text-xs font-medium">
+                                    Show Me How
+                                </button>
+                                <button id="dismissBannerBtn" class="px-3 py-1.5 bg-gray-200 dark:bg-gray-700 rounded-lg text-xs font-medium">
+                                    Dismiss
+                                </button>
+                            </div>
+                        </div>
+                        <button id="closeBannerBtn" class="text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.body.insertAdjacentHTML('beforeend', bannerHtml);
+        
+        document.getElementById('installBannerAction')?.addEventListener('click', () => {
+            document.getElementById('installBanner')?.remove();
+            showNotificationInstructions();
+        });
+        
+        document.getElementById('dismissBannerBtn')?.addEventListener('click', () => {
+            document.getElementById('installBanner')?.remove();
+            localStorage.setItem('seen_iphone_banner', 'true');
+        });
+        
+        document.getElementById('closeBannerBtn')?.addEventListener('click', () => {
+            document.getElementById('installBanner')?.remove();
+            localStorage.setItem('seen_iphone_banner', 'true');
+        });
+    }
+    
+    // Also show when user clicks bell on iPhone but not in standalone mode
+    function enhanceNotificationButton() {
+        const bellBtn = document.getElementById('enableNotifications');
+        const widgetBtn = document.getElementById('enableNotificationsWidget');
+        
+        function handleBellClick(e) {
+            if (isIPhone() && !isInStandaloneMode()) {
+                e.preventDefault();
+                e.stopPropagation();
+                showNotificationInstructions();
+                return false;
+            }
+            return true;
+        }
+        
+        if (bellBtn) {
+            bellBtn.addEventListener('click', handleBellClick);
+        }
+        
+        if (widgetBtn) {
+            widgetBtn.addEventListener('click', handleBellClick);
+        }
+    }
+    
+    // Initialize all on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        if (isIPhone()) {
+            console.log('iPhone detected - displaying PWA instructions');
+            setTimeout(() => {
+                showInstallBanner();
+            }, 2000);
+            enhanceNotificationButton();
+        }
+    });
+
+
+// Force refresh content when app is opened from home screen
+if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+    // Check for new content when app becomes active
+    document.addEventListener('visibilitychange', function() {
+        if (!document.hidden) {
+            // App became visible - refresh content
+            location.reload();
+        }
+    });
+    
+    // Also check when app is launched
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) {
+                location.reload();
+            }
+        });
+}
+
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('app/static/sw.js')
+        .then(registration => {
+            console.log('SW registered:', registration);
+        })
+        .catch(error => {
+            console.log('SW registration failed:', error);
+        });
+}
+</script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

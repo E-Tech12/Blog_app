@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}FUNAAB Hub - Campus News, Events & Student Stories{% endblock %}
+
+{% block meta_description %}FUNAAB Hub - Your daily dose of campus news, student stories, and everything happening at FUNAAB. Stay updated with the latest events and guides.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-gradient-to-br from-funaab-green-50 via-white to-funaab-blue-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 py-16 sm:py-24 mb-8 sm:mb-12">
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-funaab-green-400 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-funaab-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse delay-1000"></div>
+    </div>
+    
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <div class="inline-flex items-center gap-2 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm px-4 py-2 rounded-full mb-6 shadow-sm">
+            <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-funaab-green-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-funaab-green-500"></span>
+            </span>
+            <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Federal University of Agriculture, Abeokuta</span>
+        </div>
+        
+        <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-4 sm:mb-6 leading-tight">
+            <span class="bg-gradient-to-r from-funaab-green-600 via-funaab-green-500 to-funaab-blue-600 bg-clip-text text-transparent animate-gradient">
+                FUNAAB Hub
+            </span>
+        </h1>
+        
+        <p class="text-lg sm:text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-6 sm:mb-10 max-w-2xl mx-auto leading-relaxed px-4">
+            Your daily dose of campus news, student stories, and everything happening at FUNAAB.
+        </p>
+        
+        <div class="flex flex-wrap gap-4 justify-center">
+            <a href="#posts" class="group px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-funaab-green-600 to-funaab-blue-600 text-white rounded-full hover:shadow-xl transition-all transform hover:scale-105 font-semibold text-sm sm:text-base">
+                <span>Explore Campus Life</span>
+                <i class="fas fa-arrow-down ml-2 group-hover:translate-y-1 transition-transform"></i>
+            </a>
+        </div>
+    </div>
+    
+    <div class="absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 animate-bounce-slow">
+        <i class="fas fa-chevron-down text-funaab-green-500 text-xl sm:text-2xl"></i>
+    </div>
+</section>
+
+<!-- Featured Posts -->
+{% if posts[:3] %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        {% for post in posts[:3] %}
+        <div class="group relative overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 h-64 sm:h-72">
+            {% if post.featured_image %}
+            <img src="{{ post.featured_image }}" alt="{{ post.title }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            {% else %}
+            <div class="w-full h-full bg-gradient-to-br from-funaab-green-400 to-funaab-blue-500 flex items-center justify-center">
+                <i class="fas fa-graduation-cap text-5xl sm:text-6xl text-white opacity-50"></i>
+            </div>
+            {% endif %}
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
+                <div class="text-white">
+                    <span class="text-xs uppercase tracking-wider bg-funaab-green-600 px-2 py-1 rounded-full inline-block mb-2">Featured</span>
+                    <h3 class="text-base sm:text-xl font-bold mb-1 line-clamp-2">{{ post.title }}</h3>
+                    <a href="{{ url_for('main.view_post', slug=post.slug) }}" class="inline-flex items-center text-xs sm:text-sm font-semibold hover:gap-2 transition-all">
+                        Read Now <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Posts Section -->
+<section id="posts" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-8 sm:mb-12">
+        <span class="text-funaab-green-600 dark:text-funaab-green-400 font-semibold text-xs sm:text-sm uppercase tracking-wider bg-funaab-green-100 dark:bg-funaab-green-900/30 px-3 py-1 rounded-full inline-block">Latest Stories</span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mt-3 sm:mt-4 bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400 bg-clip-text text-transparent">From the blog</h2>
+        <div class="w-20 sm:w-24 h-1 bg-gradient-to-r from-funaab-green-500 to-funaab-blue-500 mx-auto mt-3 sm:mt-4 rounded-full"></div>
+        <p class="text-gray-600 dark:text-gray-400 mt-3 sm:mt-4 max-w-2xl mx-auto text-sm sm:text-base px-4">Curated thoughts, deep dives, and stories for every FUNAABite</p>
+    </div>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8">
+        {% for post in posts %}
+        <article class="group bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+            <div class="overflow-hidden h-48 sm:h-56">
+                {% if post.featured_image %}
+                <img src="{{ post.featured_image }}" alt="{{ post.title }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                {% else %}
+                <div class="w-full h-full bg-gradient-to-br from-funaab-green-400 to-funaab-blue-500 flex items-center justify-center">
+                    <i class="fas fa-graduation-cap text-4xl sm:text-5xl text-white opacity-50"></i>
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="px-4 sm:px-5 pt-3 sm:pt-4">
+                <span class="inline-block px-2 py-1 bg-gradient-to-r from-funaab-green-600 to-funaab-blue-600 text-white text-xs rounded-full">
+                    <i class="fas fa-graduation-cap mr-1"></i> FUNAAB
+                </span>
+            </div>
+            
+            <div class="p-4 sm:p-5 pt-2 sm:pt-3">
+                <div class="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400 mb-2">
+                    <span class="flex items-center gap-1">
+                        <i class="far fa-calendar-alt text-funaab-green-500"></i>
+                        {{ post.created_at.strftime('%b %d, %Y') }}
+                    </span>
+                    <span class="flex items-center gap-1">
+                        <i class="far fa-eye text-funaab-blue-500"></i>
+                        {{ post.views }} views
+                    </span>
+                </div>
+                
+                <h3 class="text-base sm:text-lg font-bold mb-2 group-hover:text-funaab-green-600 transition line-clamp-2">
+                    <a href="{{ url_for('main.view_post', slug=post.slug) }}">{{ post.title }}</a>
+                </h3>
+                
+                <p class="text-gray-600 dark:text-gray-400 text-xs sm:text-sm mb-3 line-clamp-2">
+                    {{ post.summary or post.content|striptags|truncate(100) }}
+                </p>
+                
+                <a href="{{ url_for('main.view_post', slug=post.slug) }}" class="inline-flex items-center gap-2 text-funaab-green-600 font-semibold text-xs sm:text-sm group-hover:gap-3 transition-all">
+                    Read full article
+                    <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </article>
+        {% else %}
+        <div class="col-span-full text-center py-12 sm:py-20">
+            <div class="relative inline-block">
+                <i class="fas fa-inbox text-5xl sm:text-7xl text-gray-300 dark:text-gray-600 mb-4"></i>
+                <div class="absolute -top-2 -right-2 w-3 h-3 sm:w-4 sm:h-4 bg-funaab-green-500 rounded-full animate-pulse"></div>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-gray-600 dark:text-gray-400 mt-4">No posts yet</h3>
+            <p class="text-gray-500 dark:text-gray-500 mt-2 text-sm sm:text-base">Check back soon for amazing content!</p>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Pagination -->
+    {% if pagination and pagination.pages > 1 %}
+    <div class="flex flex-wrap justify-center items-center gap-2 sm:gap-3 mt-8 sm:mt-12">
+        {% if pagination.has_prev %}
+        <a href="{{ url_for('main.index', page=pagination.prev_num) }}" class="px-3 sm:px-5 py-2 sm:py-2.5 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl hover:bg-gray-50 text-sm">
+            <i class="fas fa-chevron-left"></i> Previous
+        </a>
+        {% endif %}
+        
+        <div class="flex gap-1 sm:gap-2">
+            {% for p in range(1, pagination.pages + 1) %}
+                {% if p == pagination.page %}
+                <span class="px-3 sm:px-4 py-2 sm:py-2.5 bg-gradient-to-r from-funaab-green-600 to-funaab-blue-600 text-white rounded-xl font-medium text-sm">
+                    {{ p }}
+                </span>
+                {% elif p == 1 or p == pagination.pages or (p >= pagination.page - 1 and p <= pagination.page + 1) %}
+                <a href="{{ url_for('main.index', page=p) }}" class="px-3 sm:px-4 py-2 sm:py-2.5 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl hover:bg-gray-50 text-sm">
+                    {{ p }}
+                </a>
+                {% endif %}
+            {% endfor %}
+        </div>
+        
+        {% if pagination.has_next %}
+        <a href="{{ url_for('main.index', page=pagination.next_num) }}" class="px-3 sm:px-5 py-2 sm:py-2.5 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl hover:bg-gray-50 text-sm">
+            Next <i class="fas fa-chevron-right"></i>
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+</section>
+
+<!-- Popular Posts -->
+{% if popular_posts %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16 mb-12 sm:mb-16">
+    <div class="bg-gradient-to-r from-gray-50 to-white dark:from-gray-800/50 dark:to-gray-800 rounded-2xl p-5 sm:p-8 shadow-lg">
+        <div class="flex items-center justify-between flex-wrap gap-4 mb-4 sm:mb-6">
+            <div>
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-orange-500 to-red-500 rounded-full flex items-center justify-center">
+                        <i class="fas fa-fire text-white text-sm sm:text-base"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold">Trending Now</h3>
+                </div>
+                <p class="text-gray-600 dark:text-gray-400 mt-1 text-sm">Most popular articles this month</p>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            {% for popular in popular_posts %}
+            <a href="{{ url_for('main.view_post', slug=popular.slug) }}" class="group flex items-center gap-3 sm:gap-4 p-3 sm:p-4 bg-white dark:bg-gray-900 rounded-xl hover:shadow-lg transition-all hover:scale-[1.02]">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-funaab-green-400 to-funaab-blue-500 rounded-xl flex items-center justify-center text-white font-bold text-base sm:text-xl shadow-md">
+                    {{ loop.index }}
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-semibold group-hover:text-funaab-green-600 transition line-clamp-1 text-sm sm:text-base">{{ popular.title }}</h4>
+                    <div class="flex items-center gap-2 sm:gap-3 text-xs text-gray-500 mt-1">
+                        <span><i class="far fa-eye"></i> {{ popular.views }} views</span>
+                        <span><i class="far fa-comment"></i> {{ popular.comments|length }}</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right text-gray-400 group-hover:translate-x-1 transition-transform text-xs sm:text-sm"></i>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<style>
+    @keyframes fade-in-up {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-fade-in-up {
+        animation: fade-in-up 0.6s ease-out forwards;
+        opacity: 0;
+    }
+    
+    .grid > article {
+        animation: fade-in-up 0.6s ease-out forwards;
+        opacity: 0;
+    }
+    
+    {% for i in range(1, 10) %}
+    .grid > article:nth-child({{ i }}) {
+        animation-delay: {{ i * 0.05 }}s;
+    }
+    {% endfor %}
+</style>
+{% endblock %}

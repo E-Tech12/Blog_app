@@ -1,0 +1,75 @@
+/* FUNAAB Hub Custom Styles */
+
+/* Custom gradient backgrounds */
+.bg-funaab-gradient {
+    background: linear-gradient(135deg, #4caf50 0%, #2196f3 100%);
+}
+
+.bg-funaab-gradient-dark {
+    background: linear-gradient(135deg, #1b5e20 0%, #0d47a1 100%);
+}
+
+.bg-funaab-gradient-light {
+    background: linear-gradient(135deg, #e8f5e9 0%, #e3f2fd 100%);
+}
+
+/* Button styles */
+.btn-funaab {
+    background: linear-gradient(135deg, #4caf50, #2196f3);
+    transition: all 0.3s ease;
+    background-size: 200% auto;
+}
+
+.btn-funaab:hover {
+    background-position: right center;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(76, 175, 80, 0.3);
+}
+
+/* Card hover effects */
+.card-funaab {
+    transition: all 0.3s ease;
+}
+
+.card-funaab:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+}
+
+/* FUNAAB pattern background */
+.bg-funaab-pattern {
+    background-image: radial-gradient(circle at 1px 1px, rgba(76, 175, 80, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* Leaf icon decoration */
+.funaab-leaf {
+    position: relative;
+}
+
+.funaab-leaf::before {
+    content: "🌿";
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #4caf50, #2196f3);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #388e3c;
+}

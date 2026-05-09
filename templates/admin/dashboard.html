@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="w-full px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8">
+    <!-- Header - Stack on mobile -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
+        <div>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Admin Dashboard</h1>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Manage your blog content</p>
+        </div>
+        <a href="{{ url_for('admin.create_post') }}?secret={{ ADMIN_SECRET }}" 
+           class="w-full sm:w-auto px-4 py-2.5 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl hover:shadow-lg transition-all transform hover:scale-105 flex items-center justify-center gap-2 font-medium text-sm">
+            <i class="fas fa-plus"></i> New Post
+        </a>
+    </div>
+    <script>
+        document.getElementById('testNotificationBtn')?.addEventListener('click', function() {
+            fetch('/api/test-notification', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => alert(data.message));
+        });
+    </script>
+    <!-- Stats Cards - 2x2 on mobile, 5 on desktop -->
+    <div class="grid grid-cols-2 gap-3 sm:gap-4 md:gap-6 mb-6 sm:mb-8">
+        <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-3 sm:p-4 text-white shadow-lg">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-blue-100 text-xs sm:text-sm">Total Posts</p>
+                    <p class="text-xl sm:text-2xl font-bold mt-1">{{ total_posts }}</p>
+                </div>
+                <i class="fas fa-newspaper text-2xl sm:text-3xl opacity-50"></i>
+            </div>
+        </div>
+        
+        <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-3 sm:p-4 text-white shadow-lg">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-green-100 text-xs sm:text-sm">Published</p>
+                    <p class="text-xl sm:text-2xl font-bold mt-1">{{ published_posts }}</p>
+                </div>
+                <i class="fas fa-check-circle text-2xl sm:text-3xl opacity-50"></i>
+            </div>
+        </div>
+        
+        <div class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl p-3 sm:p-4 text-white shadow-lg">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-orange-100 text-xs sm:text-sm">Drafts</p>
+                    <p class="text-xl sm:text-2xl font-bold mt-1">{{ total_posts - published_posts }}</p>
+                </div>
+                <i class="fas fa-pencil-alt text-2xl sm:text-3xl opacity-50"></i>
+            </div>
+        </div>
+        
+        <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-3 sm:p-4 text-white shadow-lg">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-purple-100 text-xs sm:text-sm">Total Views</p>
+                    <p class="text-xl sm:text-2xl font-bold mt-1">{{ total_views }}</p>
+                </div>
+                <i class="fas fa-eye text-2xl sm:text-3xl opacity-50"></i>
+            </div>
+        </div>
+        
+        <div class="col-span-2 bg-gradient-to-br from-pink-500 to-rose-500 rounded-xl p-3 sm:p-4 text-white shadow-lg">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-pink-100 text-xs sm:text-sm">Pending Comments</p>
+                    <p class="text-xl sm:text-2xl font-bold mt-1">{{ pending_comments }}</p>
+                </div>
+                <i class="fas fa-comment-dots text-2xl sm:text-3xl opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Comments Section -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden mb-6">
+        <div class="p-3 sm:p-4 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-gray-700 dark:to-gray-800">
+            <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+                <i class="fas fa-comment-dots text-blue-500"></i> Comments to Moderate
+            </h2>
+        </div>
+        
+        <div class="divide-y divide-gray-200 dark:divide-gray-700">
+            {% set has_pending = false %}
+            {% for comment in comments if not comment.is_approved %}
+                {% set has_pending = true %}
+            <div class="p-3 sm:p-4 hover:bg-gray-50 dark:hover:bg-gray-700">
+                <div class="flex flex-col gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-semibold text-sm">{{ comment.author }}</span>
+                        <span class="text-xs text-gray-500">{{ comment.created_at.strftime('%b %d, %H:%M') }}</span>
+                        <span class="px-2 py-0.5 bg-yellow-100 text-yellow-700 rounded-full text-xs">Pending</span>
+                    </div>
+                    <p class="text-sm text-gray-700 dark:text-gray-300 break-words">{{ comment.content[:100] }}{% if comment.content|length > 100 %}...{% endif %}</p>
+                    <p class="text-xs text-gray-500 break-words">On: {{ comment.post.title[:40] }}{% if comment.post.title|length > 40 %}...{% endif %}</p>
+                    <div class="flex gap-2 mt-1">
+                        <form method="POST" action="{{ url_for('admin.approve_comment', comment_id=comment.id) }}?secret={{ ADMIN_SECRET }}" class="inline">
+                            <button type="submit" class="px-3 py-1.5 bg-green-100 text-green-700 rounded-lg text-xs font-medium min-h-0">
+                                <i class="fas fa-check mr-1"></i> Approve
+                            </button>
+                        </form>
+                        <form method="POST" action="{{ url_for('admin.delete_comment', comment_id=comment.id) }}?secret={{ ADMIN_SECRET }}" class="inline">
+                            <button type="submit" class="px-3 py-1.5 bg-red-100 text-red-700 rounded-lg text-xs font-medium min-h-0" onclick="return confirm('Delete this comment?')">
+                                <i class="fas fa-trash mr-1"></i> Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% if not has_pending %}
+            <div class="p-6 sm:p-8 text-center text-gray-500">
+                <i class="fas fa-check-circle text-3 sm:text-4xl mb-2 text-green-500"></i>
+                <p class="text-sm">All caught up! No pending comments.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Posts List - Card layout on mobile, Table on desktop -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+        <div class="p-3 sm:p-4 border-b border-gray-200 dark:border-gray-700">
+            <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+                <i class="fas fa-edit"></i> All Posts
+            </h2>
+        </div>
+        
+        <!-- Mobile: Card view (visible only on mobile) -->
+        <div class="block sm:hidden divide-y divide-gray-200 dark:divide-gray-700">
+            {% for post in posts %}
+            <div class="p-4 hover:bg-gray-50 dark:hover:bg-gray-700">
+                <h3 class="font-bold text-base mb-1">{{ post.title[:50] }}{% if post.title|length > 50 %}...{% endif %}</h3>
+                <div class="flex flex-wrap items-center gap-2 mb-2 text-xs">
+                    {% if post.published %}
+                    <span class="px-2 py-0.5 bg-green-100 text-green-700 rounded-full">Published</span>
+                    {% else %}
+                    <span class="px-2 py-0.5 bg-yellow-100 text-yellow-700 rounded-full">Draft</span>
+                    {% endif %}
+                    <span><i class="far fa-eye"></i> {{ post.views }}</span>
+                    <span><i class="far fa-comment"></i> {{ post.comments|length }}</span>
+                    <span><i class="far fa-calendar"></i> {{ post.created_at.strftime('%b %d') }}</span>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-2">
+                    <a href="{{ url_for('admin.edit_post', post_id=post.id) }}?secret={{ ADMIN_SECRET }}" 
+                       class="px-3 py-1.5 bg-blue-100 text-blue-700 rounded-lg text-xs font-medium">
+                        <i class="fas fa-edit mr-1"></i> Edit
+                    </a>
+                    <button onclick='confirmDelete({{ post.id }}, {{ post.title|tojson }})'
+                            class="px-3 py-1.5 bg-red-100 text-red-700 rounded-lg text-xs font-medium">
+                        <i class="fas fa-trash mr-1"></i> Delete
+                    </button>
+                    <a href="{{ url_for('main.view_post', slug=post.slug) }}" target="_blank"
+                       class="px-3 py-1.5 bg-gray-100 text-gray-700 rounded-lg text-xs font-medium"
+                        <i class="fas fa-eye mr-1"></i> View
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <div class="p-8 text-center text-gray-500">
+                <i class="fas fa-inbox text-3xl mb-2"></i>
+                <p class="text-sm">No posts yet. Create your first post!</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Desktop: Table view (hidden on mobile) -->
+        <div class="hidden sm:block overflow-x-auto">
+            <table class="w-full min-w-[500px]">
+                <thead class="bg-gray-50 dark:bg-gray-900">
+                    <tr class="text-xs">
+                        <th class="px-4 py-3 text-left font-medium text-gray-500">Title</th>
+                        <th class="px-4 py-3 text-left font-medium text-gray-500">Status</th>
+                        <th class="px-4 py-3 text-left font-medium text-gray-500">Views</th>
+                        <th class="px-4 py-3 text-left font-medium text-gray-500">Comments</th>
+                        <th class="px-4 py-3 text-left font-medium text-gray-500">Date</th>
+                        <th class="px-4 py-3 text-left font-medium text-gray-500">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                    {% for post in posts %}
+                    <tr class="hover:bg-gray-50 dark:hover:bg-gray-700 text-sm">
+                        <td class="px-4 py-3">
+                            <div class="font-medium">{{ post.title[:40] }}{% if post.title|length > 40 %}...{% endif %}</div>
+                        </td>
+                        <td class="px-4 py-3">
+                            {% if post.published %}
+                            <span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">Published</span>
+                            {% else %}
+                            <span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs">Draft</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-4 py-3">{{ post.views }}</td>
+                        <td class="px-4 py-3">{{ post.comments|length }}</td>
+                        <td class="px-4 py-3 text-xs">{{ post.created_at.strftime('%b %d, %Y') }}</td>
+                        <td class="px-4 py-3">
+                            <div class="flex gap-2">
+                                <a href="{{ url_for('admin.edit_post', post_id=post.id) }}?secret={{ ADMIN_SECRET }}" 
+                                   class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs hover:bg-blue-200">Edit</a>
+                                <button onclick='confirmDelete({{ post.id }}, {{ post.title|tojson }})'
+                                class="px-2 py-1 bg-red-100 text-red-700 rounded text-xs hover:bg-red-200">Delete</button>
+                                <a href="{{ url_for('main.view_post', slug=post.slug) }}" target="_blank"
+                                   class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs hover:bg-gray-200">View</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="px-4 py-8 text-center text-gray-500">No posts yet. Create your first post!</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Modal -->
+<div id="deleteModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 px-4">
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-5 max-w-sm w-full mx-auto">
+        <div class="text-center">
+            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="fas fa-exclamation-triangle text-red-600 text-xl"></i>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Delete Post</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Delete "<span id="deletePostTitle" class="font-semibold"></span>"?</p>
+            <div class="flex gap-2">
+                <button onclick="closeDeleteModal()" class="flex-1 px-3 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg text-sm">Cancel</button>
+                <form id="deleteForm" method="POST" class="flex-1">
+                    <button type="submit" class="w-full px-3 py-2 bg-red-600 text-white rounded-lg text-sm">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function confirmDelete(postId, postTitle) {
+        document.getElementById('deletePostTitle').textContent = postTitle;
+        document.getElementById('deleteForm').action = "{{ url_for('admin.delete_post', post_id=0) }}".replace('0', postId) + "?secret={{ ADMIN_SECRET }}";
+        document.getElementById('deleteModal').classList.remove('hidden');
+        document.getElementById('deleteModal').classList.add('flex');
+    }
+    
+    function closeDeleteModal() {
+        document.getElementById('deleteModal').classList.add('hidden');
+        document.getElementById('deleteModal').classList.remove('flex');
+    }
+    
+    document.getElementById('deleteModal')?.addEventListener('click', function(e) {
+        if (e.target === this) closeDeleteModal();
+    });
+</script>
+{% endblock %}

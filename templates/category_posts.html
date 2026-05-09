@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }} | ModernBlog{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Category Header -->
+    <div class="mb-12 animate-fade-in">
+        <div class="flex items-center gap-3 mb-4">
+            <a href="{{ url_for('main.categories') }}" class="text-blue-600 hover:underline text-sm">
+                <i class="fas fa-arrow-left"></i> All Categories
+            </a>
+        </div>
+        
+        <div class="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-gray-800 dark:to-gray-800 rounded-2xl p-8">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-500 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-folder-open text-white text-xl"></i>
+                </div>
+                <span class="text-sm text-gray-500">{{ posts|length if posts else 0 }} post{{ 's' if (posts|length) != 1 else '' }}</span>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold mb-3">{{ category.name }}</h1>
+            {% if category.description %}
+            <p class="text-gray-600 dark:text-gray-400 text-lg">{{ category.description }}</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Posts Grid -->
+    {% if posts %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for post in posts %}
+        <article class="group bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2 animate-fade-in">
+            {% if post.featured_image %}
+            <div class="overflow-hidden h-48">
+                <img src="{{ post.featured_image }}" alt="{{ post.title }}" 
+                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+            </div>
+            {% else %}
+            <div class="h-48 bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center">
+                <i class="fas fa-image text-4xl text-white opacity-50"></i>
+            </div>
+            {% endif %}
+            
+            <div class="p-5">
+                <div class="flex items-center gap-3 text-xs text-gray-500 mb-2">
+                    <span><i class="far fa-calendar"></i> {{ post.created_at.strftime('%b %d, %Y') }}</span>
+                    <span><i class="far fa-eye"></i> {{ post.views }}</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2 group-hover:text-blue-600 transition">
+                    <a href="{{ url_for('main.view_post', slug=post.slug) }}">{{ post.title }}</a>
+                </h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm line-clamp-2">{{ post.summary or post.content|striptags|truncate(100) }}</p>
+                <a href="{{ url_for('main.view_post', slug=post.slug) }}" class="inline-flex items-center text-blue-600 text-sm font-medium mt-3 group-hover:gap-1 transition">
+                    Read More <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    
+    <!-- Pagination -->
+    {% if pagination and pagination.pages > 1 %}
+    <div class="flex justify-center gap-3 mt-12">
+        {% if pagination.has_prev %}
+        <a href="{{ url_for('main.category_posts', slug=category.slug, page=pagination.prev_num) }}" 
+           class="px-4 py-2 bg-white dark:bg-gray-800 border rounded-lg hover:bg-gray-50 transition">Previous</a>
+        {% endif %}
+        <span class="px-4 py-2 bg-blue-600 text-white rounded-lg">Page {{ pagination.page }} of {{ pagination.pages }}</span>
+        {% if pagination.has_next %}
+        <a href="{{ url_for('main.category_posts', slug=category.slug, page=pagination.next_num) }}" 
+           class="px-4 py-2 bg-white dark:bg-gray-800 border rounded-lg hover:bg-gray-50 transition">Next</a>
+        {% endif %}
+    </div>
+    {% endif %}
+    
+    {% else %}
+    <div class="text-center py-20">
+        <i class="fas fa-inbox text-6xl text-gray-300 dark:text-gray-600 mb-4"></i>
+        <h3 class="text-2xl font-bold text-gray-600 dark:text-gray-400">No posts yet</h3>
+        <p class="text-gray-500 mt-2">Check back soon for articles in {{ category.name }}</p>
+        <a href="{{ url_for('main.index') }}" class="inline-block mt-6 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Back to Home</a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    .animate-fade-in {
+        opacity: 0;
+        animation: fadeInScale 0.5s ease-out forwards;
+    }
+    
+    @keyframes fadeInScale {
+        from {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+    
+    .grid > article {
+        opacity: 0;
+        animation: fadeInScale 0.5s ease-out forwards;
+    }
+    
+    {% for i in range(1, 10) %}
+    .grid > article:nth-child({{ i }}) {
+        animation-delay: {{ i * 0.05 }}s;
+    }
+    {% endfor %}
+    
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Categories | ModernBlog{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Header -->
+    <div class="text-center mb-12 animate-fade-in">
+        <div class="inline-flex items-center gap-2 bg-blue-100 dark:bg-blue-900/30 px-4 py-2 rounded-full mb-4">
+            <i class="fas fa-tags text-blue-600"></i>
+            <span class="text-sm font-medium">Explore by topic</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400 bg-clip-text text-transparent">
+            All Categories
+        </h1>
+        <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mt-4 rounded-full"></div>
+        <p class="text-gray-600 dark:text-gray-400 mt-4 max-w-2xl mx-auto">
+            Discover articles organized by topic. Find what interests you most.
+        </p>
+    </div>
+    
+    <!-- Categories Grid -->
+    {% if categories %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for category in categories %}
+        <!-- Category card with FUNAAB colors -->
+        <a href="{{ url_for('main.category_posts', slug=category.slug) }}" 
+        class="group block bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-gradient-to-br from-funaab-green-500 to-funaab-blue-500 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-folder-open text-white text-xl"></i>
+                </div>
+                <span class="text-sm text-gray-500">{{ category.post_count }} posts</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2 group-hover:text-funaab-green-600 transition">{{ category.name }}</h3>
+            <div class="mt-4 inline-flex items-center text-funaab-green-600 font-medium group-hover:gap-2 transition-all">
+                Browse <i class="fas fa-arrow-right ml-1 group-hover:ml-2 transition"></i>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-20">
+        <i class="fas fa-folder-open text-6xl text-gray-300 dark:text-gray-600 mb-4"></i>
+        <h3 class="text-2xl font-bold text-gray-600 dark:text-gray-400">No categories yet</h3>
+        <p class="text-gray-500 mt-2">Categories will appear here as you add them.</p>
+    </div>
+    {% endif %}
+    
+    <!-- Back to home -->
+    <div class="text-center mt-12">
+        <a href="{{ url_for('main.index') }}" class="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-blue-600 transition">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+    </div>
+</div>
+
+<style>
+    .animate-fade-in {
+        animation: fadeInUp 0.6s ease-out forwards;
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .grid > a {
+        opacity: 0;
+        animation: fadeInUp 0.6s ease-out forwards;
+    }
+    
+    {% for i in range(1, 10) %}
+    .grid > a:nth-child({{ i }}) {
+        animation-delay: {{ i * 0.05 }}s;
+    }
+    {% endfor %}
+</style>
+{% endblock %}
