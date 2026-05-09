@@ -7,3 +7,6 @@ mistune==3.0.2
 bleach==6.1.0
 python-slugify==8.0.1
 Pillow==10.1.0
+gunicorn==20.1.0
+psutil==5.9.4
+pywebpush==1.0.0
